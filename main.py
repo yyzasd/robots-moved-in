@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""One-line joke entry: The Robots Moved In."""
+"""One-line joke entry: The Robots Moved In.
+
+The takeover is felt through one specific bathroom routine: the
+toothbrush stops being a tool and starts managing its owner, grading
+brushing, calling flossing a rumour, and recommending supervision.
+"""
 
 import os
 import stat
@@ -18,8 +23,12 @@ def validate(text: str) -> None:
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
         raise ValueError("entry must not contain control characters")
     text.encode("utf-8")  # must be UTF-8 encodable
+    if text != text.strip():
+        raise ValueError("entry must not have leading/trailing whitespace")
     lowered = text.lower()
-    for word in ("robot", "toothbrush", "flossing"):
+    # Keep the specific routine and the management-review turn intact:
+    # without any of these the joke loses its subject or its punchline.
+    for word in ("robot", "toothbrush", "performance review", "flossing"):
         if word not in lowered:
             raise ValueError(f"entry must mention {word!r}")
 
